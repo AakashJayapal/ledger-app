@@ -1,0 +1,9 @@
+# Ignore local agent files and other project setups during EAS Build packaging
+.agents/
+.claude/
+ledger/
+node_modules/
+.git/
+.expo/
+android/
+ios/
