@@ -2,11 +2,12 @@
 
 import journal from './meta/_journal.json';
 import m0000 from './0000_fat_apocalypse.sql';
+import m0001 from './0001_new_korg.sql';
 
   export default {
     journal,
     migrations: {
-      m0000
+      m0000,
+      m0001
     }
   }
-  

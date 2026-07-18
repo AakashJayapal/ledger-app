@@ -314,6 +314,22 @@ export const appSettings = sqliteTable('app_settings', {
   weekStartsOnDay: integer('weekStartsOnDay').default(1).notNull(), // 1 = Monday, 0 = Sunday
   updatedAt: text('updatedAt').notNull(),
 });
+
+// 26. Savings Goals
+export const savingsGoals = sqliteTable('savings_goals', {
+  id: text('id').primaryKey(),
+  userId: text('userId').references(() => profiles.id).notNull(),
+  name: text('name').notNull(),
+  type: text('type').notNull(), // Emergency Fund, Fixed Deposit, Recurring Deposit, Cash, Gold, Mutual Funds, Custom
+  targetAmount: numeric('targetAmount').notNull(),
+  currentAmount: numeric('currentAmount').default(0).notNull(),
+  currency: text('currency').default('INR').notNull(),
+  deadline: text('deadline').notNull(), // YYYY-MM-DD
+  status: text('status').default('active').notNull(), // active, completed, closed
+  createdAt: text('createdAt').notNull(),
+  updatedAt: text('updatedAt').notNull(),
+});
+
 export type Profile = typeof profiles.$inferSelect;
 export type Wallet = typeof wallets.$inferSelect;
 export type Account = typeof accounts.$inferSelect;
@@ -339,3 +355,4 @@ export type ExchangeRate = typeof exchangeRateHistory.$inferSelect;
 export type SalaryRecord = typeof salaryHistory.$inferSelect;
 export type Reminder = typeof reminders.$inferSelect;
 export type AppSetting = typeof appSettings.$inferSelect;
+export type SavingsGoal = typeof savingsGoals.$inferSelect;

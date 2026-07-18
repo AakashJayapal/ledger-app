@@ -1,7 +1,9 @@
 import { openDatabaseSync } from 'expo-sqlite';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
+import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 import * as SecureStore from 'expo-secure-store';
 import * as schema from './schema';
+import migrations from './migrations/migrations';
 
 const DB_NAME = 'ledger.db';
 const ENCRYPTION_KEY_STORE_NAME = 'db_encryption_key';
@@ -54,6 +56,15 @@ export async function initializeDatabase() {
 
   // Wrap the unlocked SQLite connection with Drizzle ORM
   dbInstance = drizzle(sqlite, { schema });
+
+  // Run pending schema migrations dynamically
+  try {
+    await migrate(dbInstance, migrations);
+    console.log('[Database] Schema migrations applied successfully.');
+  } catch (err) {
+    console.error('[Database] Schema migrations failed:', err);
+  }
+
   return dbInstance;
 }
 
